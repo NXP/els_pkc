@@ -37,8 +37,14 @@
 #ifndef MCUXCLPSADRIVERORACLE_H_
 #define MCUXCLPSADRIVERORACLE_H_
 
-#include <mbedtls/build_info.h>
-#if defined(MBEDTLS_VERSION_NUMBER) && (MBEDTLS_VERSION_NUMBER >= 0x04000000)
+#if defined(TF_PSA_CRYPTO_CONFIG_FILE)
+#include "tf-psa-crypto/build_info.h"
+#else
+#include "mbedtls/build_info.h"
+#endif
+
+#if (defined(MBEDTLS_VERSION_NUMBER) && (MBEDTLS_VERSION_NUMBER >= 0x04000000)) || \
+    (defined(TF_PSA_CRYPTO_VERSION_NUMBER) && (TF_PSA_CRYPTO_VERSION_NUMBER >= 0x01020000))
 #include "tf_psa_crypto_common.h"
 #else
 #include <common.h>
