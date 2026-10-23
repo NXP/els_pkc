@@ -1976,6 +1976,13 @@ if (CONFIG_MCUX_COMPONENT_component.els_pkc.examples_ecc)
                 examples/mcuxClEcc/mcuxClEcc_ECDSA_VerifyOnly_ExternalVerification_NIST_P256_example.c
                 BASE_PATH ${SdkRootDirPath}/components/els_pkc/
     )
+    # Deterministic ECDSA (MCUXCL_FEATURE_ECC_ECDSA_DETERMINISTIC) is only enabled on the mimxrt platform
+    if (CONFIG_MCUX_COMPONENT_component.els_pkc.platform.mimxrt)
+        mcux_add_source(
+            SOURCES examples/mcuxClEcc/mcuxClEcc_ECDSA_Deterministic_NIST_P384_example.c
+            BASE_PATH ${SdkRootDirPath}/components/els_pkc/
+        )
+    endif()
     mcux_add_include(
         INCLUDES ./
                  examples/mcuxCsslFlowProtection/inc/
