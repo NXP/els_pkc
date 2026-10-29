@@ -636,6 +636,15 @@ menu "ELS PKC"
             select MCUX_COMPONENT_component.els_pkc.session
             select MCUX_COMPONENT_component.els_pkc.memory
             select MCUX_COMPONENT_component.els_pkc.els
+            select MCUX_COMPONENT_component.els_pkc.examples_ecc_deterministic if MCUX_DEPENDENCY_COMPONENT_component.els_pkc.is_device.MIMXRT
+
+        config MCUX_COMPONENT_component.els_pkc.examples_ecc_deterministic
+            bool "ECC deterministic ECDSA"
+            select MCUX_COMPONENT_component.els_pkc.flow_protection
+            select MCUX_COMPONENT_component.els_pkc.session
+            select MCUX_COMPONENT_component.els_pkc.memory
+            select MCUX_COMPONENT_component.els_pkc.els
+            depends on MCUX_DEPENDENCY_COMPONENT_component.els_pkc.is_device.MIMXRT
 
         config MCUX_COMPONENT_component.els_pkc.examples_aead
             bool "AEAD"
