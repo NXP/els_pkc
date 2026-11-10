@@ -2,36 +2,83 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-10-16T12:56:19Z",
+    "created": "2026-11-10T02:35:44Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.28"
   },
-  "name": "MCU_CL-Nirvana_PQC_SDK_V6.0.0",
+  "name": "els_pkc-v26.12.00",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/bcab8c90-f5a1-4440-af88-b89c024ad67f",
+  "documentNamespace": "https://nxp.com/spdx/35144885-6f50-4250-8f0a-b2af3ea053c2",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-bcab8c90-f5a1-4440-af88-b89c024ad67f",
-      "name": "MCU_CL",
-      "versionInfo": "Nirvana_PQC_SDK_V6.0.0",
+      "SPDXID": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
+      "name": "els_pkc",
+      "versionInfo": "v26.12.00",
       "licenseConcluded": "(BSD-3-Clause)",
       "licenseDeclared": "(BSD-3-Clause)",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: MCU_CL",
+      "downloadLocation": "https://github.com/NXP/els_pkc",
+      "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-bcab8c90-f5a1-4440-af88-b89c024ad67f---bad3c44a-4779-4434-957d-b2139496045e",
+      "SPDXID": "SPDXRef-package-74b4e7f4-4256-4442-aefa-5aa841faf151",
+      "name": "@dsh-ops/bash-win32-x64",
+      "versionInfo": "0.2.1",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "homepage": "https://github.com/T-Auto/dsh-ops#readme",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: @dsh-ops",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "52080409-a20e-468c-b773-cccfecdf9955",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40dsh-ops/bash-win32-x64@0.2.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-3965f444-ffff-44db-a95b-580090f50507",
+      "name": "@licensespring/node-sdk",
+      "versionInfo": "1.5.3",
+      "licenseConcluded": "ISC",
+      "licenseDeclared": "ISC",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: @licensespring",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "6831d292-775c-4335-bbcb-18cd873ff663",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:npm/%40licensespring/node-sdk@1.5.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-e9ad1f49-682f-4624-9d68-4f9378b2a569",
       "name": "CMSIS_5",
-      "versionInfo": "5.5.1",
+      "versionInfo": "5.5.0",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
       "homepage": "https://github.com/ARM-software/CMSIS_5",
-      "downloadLocation": "NOASSERTION",
+      "downloadLocation": "https://github.com/ARM-software/CMSIS_5",
       "originator": "Organization: CMSIS_5",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -42,12 +89,22 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-bcab8c90-f5a1-4440-af88-b89c024ad67f"
+      "relatedSpdxElement": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2"
     },
     {
-      "spdxElementId": "SPDXRef-package-bcab8c90-f5a1-4440-af88-b89c024ad67f",
+      "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
       "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-bcab8c90-f5a1-4440-af88-b89c024ad67f---bad3c44a-4779-4434-957d-b2139496045e"
+      "relatedSpdxElement": "SPDXRef-package-3965f444-ffff-44db-a95b-580090f50507"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
+      "relationshipType": "DYNAMIC_LINK",
+      "relatedSpdxElement": "SPDXRef-package-74b4e7f4-4256-4442-aefa-5aa841faf151"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-e9ad1f49-682f-4624-9d68-4f9378b2a569"
     }
   ]
 }
