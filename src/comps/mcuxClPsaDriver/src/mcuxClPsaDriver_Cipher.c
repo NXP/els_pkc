@@ -120,19 +120,29 @@ static psa_status_t mcuxClPsaDriver_psa_driver_wrapper_cipher_decrypt_internal(
             return PSA_ERROR_CORRUPTION_DETECTED;
         }
 
+        // If there is no need for IV iv_length will be set to 0 and ciphertext will point to beginning of input buffer
+        // In other case first 16B of input buffer will be used as IV and ciphertext will point to input buffer + iv_length
+        uint32_t iv_length = (1u == iv_required) ? MCUXCLAES_BLOCK_SIZE : 0u;
+
+        /* Per PSA standard the input consists of the IV followed by the ciphertext,
+           so input_length must be at least iv_length. */
+        if (input_length < iv_length)
+        {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+        const size_t ciphertext_length = input_length - iv_length;
+
         /* check for invalid input based upon following rule
-           inLength needs to be a multiple of the granularity, if this is not the case, return an error. */
+           ciphertext length needs to be a multiple of the granularity, if this is not the case, return an error. */
         const mcuxClCipherModes_AlgorithmDescriptor_Aes_Els_t *pAlgo = mode->pAlgorithm;
-        if((input_length % pAlgo->granularity) != 0u)
+        if((ciphertext_length % pAlgo->granularity) != 0u)
         {
             return (PSA_ERROR_INVALID_ARGUMENT);
         }
 
-        size_t expected_output_size;
-        expected_output_size = output_size == 0u ? output_size : input_length;
-
-        /* Check for small output buffer size*/
-        if( output_size < expected_output_size )
+        /* Check for small output buffer size. The output holds only the plaintext,
+           which is at most as long as the ciphertext (the IV is not part of the output). */
+        if( output_size < ciphertext_length )
         {
             return( PSA_ERROR_BUFFER_TOO_SMALL );
         }
@@ -159,9 +169,6 @@ static psa_status_t mcuxClPsaDriver_psa_driver_wrapper_cipher_decrypt_internal(
         }
         MCUX_CSSL_FP_FUNCTION_CALL_END();
 
-        // If there is no need for IV iv_length will be set to 0 and ciphertext will point to beginning of input buffer
-        // In other case first 16B of input buffer will be used as IV and ciphertext will point to input buffer + iv_length
-        uint32_t iv_length = (1u == iv_required) ? MCUXCLAES_BLOCK_SIZE : 0u;
         /* Initializing the output length with zero */
         uint32_t output_length_tmp = 0u;
 
@@ -170,9 +177,7 @@ static psa_status_t mcuxClPsaDriver_psa_driver_wrapper_cipher_decrypt_internal(
             &session, pKey, mode,
             /* input := IV || ciphertext */
             input, iv_length,
-            MCUX_CSSL_ANALYSIS_START_SUPPRESS_INTEGER_WRAP("Per PSA standard for cipher_decrypt the input_length must contain the iv_length, this cannot wrap.")
-            input + iv_length, input_length - iv_length,
-            MCUX_CSSL_ANALYSIS_STOP_SUPPRESS_INTEGER_WRAP()
+            input + iv_length, ciphertext_length,
             output, &output_length_tmp));
 
         *output_length = (size_t)output_length_tmp;
