@@ -2,7 +2,7 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-11-10T02:35:44Z",
+    "created": "2026-12-17T07:51:47Z",
     "creators": [
       "Organization: NXP"
     ],
@@ -25,53 +25,6 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-74b4e7f4-4256-4442-aefa-5aa841faf151",
-      "name": "@dsh-ops/bash-win32-x64",
-      "versionInfo": "0.2.1",
-      "licenseConcluded": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "homepage": "https://github.com/T-Auto/dsh-ops#readme",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: @dsh-ops",
-      "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "52080409-a20e-468c-b773-cccfecdf9955",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:npm/%40dsh-ops/bash-win32-x64@0.2.1",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false
-    },
-    {
-      "SPDXID": "SPDXRef-package-3965f444-ffff-44db-a95b-580090f50507",
-      "name": "@licensespring/node-sdk",
-      "versionInfo": "1.5.3",
-      "licenseConcluded": "ISC",
-      "licenseDeclared": "ISC",
-      "downloadLocation": "NOASSERTION",
-      "originator": "Organization: @licensespring",
-      "supplier": "NOASSERTION",
-      "externalRefs": [
-        {
-          "referenceCategory": "OTHER",
-          "referenceLocator": "6831d292-775c-4335-bbcb-18cd873ff663",
-          "referenceType": "BlackDuck-ComponentOrigin"
-        },
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:npm/%40licensespring/node-sdk@1.5.3",
-          "referenceType": "purl"
-        }
-      ],
-      "filesAnalyzed": false
-    },
-    {
       "SPDXID": "SPDXRef-package-e9ad1f49-682f-4624-9d68-4f9378b2a569",
       "name": "CMSIS_5",
       "versionInfo": "5.5.0",
@@ -90,16 +43,6 @@
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
-      "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-3965f444-ffff-44db-a95b-580090f50507"
-    },
-    {
-      "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
-      "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-74b4e7f4-4256-4442-aefa-5aa841faf151"
     },
     {
       "spdxElementId": "SPDXRef-package-35144885-6f50-4250-8f0a-b2af3ea053c2",
